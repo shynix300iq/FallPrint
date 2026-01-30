@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Assetto Corsa — FallPrint</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f1115;
+      color: #eaeaea;
+    }
+
+    header {
+      padding: 30px;
+      text-align: center;
+    }
+
+    nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #eaeaea;
+  padding: 12px 20px;
+  background: #161a22; /* couleur du cube */
+  border-radius: 8px;
+  box-shadow: 3px 3px 6px rgba(0,0,0,0.5); /* effet relief */
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+nav a:hover {
+  background: #1f2430; /* un peu plus clair au hover */
+  box-shadow: 0 0 15px rgba(0,255,255,0.5); /* glow léger */
+  transform: translateY(-3px); /* soulève le bouton */
+}
+
+
+    /* ===== Galerie ===== */
+    .gallery {
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== Lightbox plein écran ===== */
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #lightbox img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.6;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>DCS</h1>
+  <p>Galerie des livrées FallPrint</p>
+  <nav>
+    <a href="galerie.html">← Retour à la galerie</a>
+  </nav>
+</header>
+
+<!-- ===== GALERIE ===== -->
+<section class="gallery">
+  <img src="images/assetto/1.png" alt="Livrée Assetto Corsa" onclick="openLightbox(this)">
+  <img src="images/assetto/2.png" alt="Livrée Assetto Corsa" onclick="openLightbox(this)">
+  <img src="images/assetto/3.png" alt="Livrée Assetto Corsa" onclick="openLightbox(this)">
+  <img src="images/assetto/4.png" alt="Livrée Assetto Corsa" onclick="openLightbox(this)">
+  <img src="images/assetto/5.png" alt="Livrée Assetto Corsa" onclick="openLightbox(this)">
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="">
+</div>
+
+<footer>
+  <p>Créations non officielles — usage non commercial</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  function openLightbox(image) {
+    lightboxImg.src = image.src;
+    lightbox.style.display = "flex";
+  }
+
+  function closeLightbox() {
+    lightbox.style.display = "none";
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeLightbox();
+    }
+  });
+</script>
+
+</body>
+</html>
